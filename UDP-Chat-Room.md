@@ -10,7 +10,7 @@ java Peer (portNo)
 - 그 후 만약 올바르게 입력했다면, portnumber를 Peer 클래스에 생성하면서 저장한다
 
 두 번째 if 문의 의미
-## #JOIN, #EXIT, #CLOSE, Peer.send(message)
+# #JOIN, #EXIT, #CLOSE, Peer.send(message)
 - 명령어로 ‘#’을 치고 입력한다면, # 뒤에 입력된 종류에 따라 명령어들 중에 하나를 실행한다고 간주한다. 만약 아니라면, Peer.send(message)를 실행한다.
 
 ### #JOIN – Peer.join_chat(chatgroup, peer_name)
@@ -30,13 +30,13 @@ java Peer (portNo)
 ### #CLOSE – System.exit(0)
 - while(true)로 무한문을 돌고 있는 main 문을 종료시키는 명령어이다.
 
-## Peer.send(message)
+# Peer.send(message)
 - 만약 ‘#’을 앞에 치지 않고 그냥 terminal에 입력을 했다면, chat room에서 채팅을 친 것으로 생각하고 실행한다.
 - 만약 peer가 보내는 message가 공백이라면 message는 최소 한 글자는 포함해야 한다는 창을 띄운다. 
 - 또, 만약 chat room에 들어가 있지 않은 상태(#JOIN을 안 친 상태)에서 message를 입력한다면 chat room에 들어가있지 않다고 띄운다.
 
 
-### 구현 예시)
+# 구현 예시)
 
 ![image](https://user-images.githubusercontent.com/88487885/210362459-47c4240e-8fe7-4122-b76f-8252373050a4.png)
 portNo : 400
