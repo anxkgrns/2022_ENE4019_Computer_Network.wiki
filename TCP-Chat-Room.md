@@ -68,11 +68,9 @@ Server_rec_thread에서는 socket을 #PUT에서 하는 것처럼 .accept()를 �
 Client가 속해있는 방에서 사용할 수 있는 명령어이다. Server_rec_thread에서 FileServerSave/(chat_room) (여기서, chat_room은 Client가 속해있는 채팅방이다) 디렉토리에 저장되어있는 파일(file_path)을 전송한다. 만약 이 디렉토리 안에 파일(file_path)가 없다면 파일을 전송할 수 없다. Client_rec_thread에서는 그 전송된 파일을 FileGetSpace 디렉토리에 저장한다.(다운로드)
 
 
-![image](https://user-images.githubusercontent.com/88487885/210363574-902eedaf-ff59-4e6f-959e-0e65ebc173d2.png)
-
-
 # 구현 예시)
 
+![image](https://user-images.githubusercontent.com/88487885/210363574-902eedaf-ff59-4e6f-959e-0e65ebc173d2.png)
 
 intellij에서 여러 6개의 Client와 1개의 Server를 실행한 모습이다.
 
