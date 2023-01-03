@@ -2,7 +2,8 @@ UDP Chat Room – 디자인 및 구현
 
 우선, terminal에서 입력하고 입력을 받는 부분은 main으로 구성했습니다. 또 UDP 방식으로 peer to peer 형식으로 구현하기 위해 peer class를 만들어 구현했습니다.
 
-Main():
+Main.java```
+===
 첫 if 문
 java Peer (portNo)
 - 가장 먼저 입력되어야 하는 ‘java Peer (portNo)’ 형태의 입력을 받고, 형식이 맞지 않다면 프로그램을 종료한다.
