@@ -6,10 +6,10 @@ Server.java
 ===
 ‘java Server (portnumber1) (portnumber2)’를 통해 Server를 실행하고 (portnumber1)을 통해 채팅 시스템을 담당하는 ServerSocket(server_socet_chat), (portnumber2)를 통해 파일 다운로드와 전송을 위한 ServerSocket(server_socket_file) 두 개를 구성한다.
 
-# //message
+## //message
 Client가 실행되고 만들어지면, ServerSocket(portnumber1).accept()를 통해 socket을 생성하고 그 socket을 기준으로 Server가 client로부터 메시지를 받고 메시지를 보내주는 Server_rec_thread() thread를 시작시킨다.
 
-# //file
+## //file
 #PUT #GET 함수를 실행시키면 Client에서 (portnumber2)를 기준으로 생성된 socket이 만들어지고, 이때, server에서는 (portnumber2)를 기준으로 만들어 놓은 ServerSocket.accept()를 통해 socket을 만듭니다. #PUT 명령어일 때는, socket을 통해 server에 받아온 파일을 FileServerSave/(chat room name) 디렉토리 안에 받아와서 저장한다(다운로드). #GET 명령어 때는, socket을 통해 FileServerSave/(chat room name) 디렉토리 안의 (file_path) 파일을 client로 보내준다 (파일 전송).
 
 Client.java
