@@ -21,6 +21,7 @@ Client가 실행되면 (IP)와 (portnumber1)를 통해 socket을 생성하고 �
 #PUT 함수를 실행시키면 Client_send_thread()에서 (IP)와 (portnumber2)를 통해 socket을 생성하고, FilePutSpace 디렉토리 안의 (file_path) 파일을 Server로 보내준다.
 #GET 함수를 실행시키면 Client_rec_thread()에서 (IP)와 (portnumber2)를 통해 socket을 생성하고, FileGetSpace 디렉토리 안에 Server로부터 받아온 파일을 저장한다 (다운로드).
  
+![image](https://user-images.githubusercontent.com/88487885/210363522-86dd650c-1dfa-4e93-9ed3-6ce3ab5dd909.png)
 #JOIN, #CREATE, #STATUS, #PUT, #GET, #EXIT는 명령어로 나머지는 client가 보내는 message처럼 취급해서 출력 메시지를 보내준다. 
 -> 명령어들이 각 thread에서 어떻게 작용하는지는 아래에서 서술하겠습니다.
 
@@ -28,7 +29,7 @@ Client가 실행되면 (IP)와 (portnumber1)를 통해 socket을 생성하고 �
 
 #JOIN, #CREATE, #STATUS, #EXIT
 - Chat_room_manager.java & Chat_room.java
-
+![image](https://user-images.githubusercontent.com/88487885/210363546-a21010e4-c231-4fa5-adc9-17df8e277730.png)
 -> How Chat_room_manage & Chat_room works
 Chat_room_manager가 List<Chat_room> room_lists를 가지고 있어, server에 어떤 chat room들이 생성되었는지 확인할 수 있다.
 Chat_room은 만들어진 Chat_room을 의미하고, 채팅방의 이름과 HashMap<String,Server_rec_thread> users를 가지고 있어, 각 채팅방의 이름과 각 채팅방에 누가(Client) 들어가 있고, 어떤 Server_rec_thread와 각 Client가 메시지, 명령어를 주고 받는지 알 수 있다.
@@ -67,22 +68,16 @@ Server_rec_thread에서는 socket을 #PUT에서 하는 것처럼 .accept()를 �
 Client가 속해있는 방에서 사용할 수 있는 명령어이다. Server_rec_thread에서 FileServerSave/(chat_room) (여기서, chat_room은 Client가 속해있는 채팅방이다) 디렉토리에 저장되어있는 파일(file_path)을 전송한다. 만약 이 디렉토리 안에 파일(file_path)가 없다면 파일을 전송할 수 없다. Client_rec_thread에서는 그 전송된 파일을 FileGetSpace 디렉토리에 저장한다.(다운로드)
 
 
+![image](https://user-images.githubusercontent.com/88487885/210363574-902eedaf-ff59-4e6f-959e-0e65ebc173d2.png)
 
 
-
-
-
-
-
-
-
-
-구현 예시)
+# 구현 예시)
 
 
 intellij에서 여러 6개의 Client와 1개의 Server를 실행한 모습이다.
 
 
 구현된 file들과 그 디렉토리 ) 
- ->   
+![image](https://user-images.githubusercontent.com/88487885/210363634-59b3a24d-f7df-491b-8473-13f9d77d927b.png)  -> ![image](https://user-images.githubusercontent.com/88487885/210363657-fcae77f4-a287-47a8-8849-68b8bb3b16ce.png)
+
 다음과 같이 파일이 전송, 다운로드 되고, 디렉토리가 만들어진다.
