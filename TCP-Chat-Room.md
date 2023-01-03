@@ -3,12 +3,13 @@ TCP Chat Room – 디자인 및 구현
 TCP 채팅 프로그램을 구성하기 위해서 client 과 server를 구성해 만들었습니다. 
 
 Server.java
+===
 ‘java Server (portnumber1) (portnumber2)’를 통해 Server를 실행하고 (portnumber1)을 통해 채팅 시스템을 담당하는 ServerSocket(server_socet_chat), (portnumber2)를 통해 파일 다운로드와 전송을 위한 ServerSocket(server_socket_file) 두 개를 구성한다.
 
-//message
+###//message
 Client가 실행되고 만들어지면, ServerSocket(portnumber1).accept()를 통해 socket을 생성하고 그 socket을 기준으로 Server가 client로부터 메시지를 받고 메시지를 보내주는 Server_rec_thread() thread를 시작시킨다.
 
-//file
+###//file
 #PUT #GET 함수를 실행시키면 Client에서 (portnumber2)를 기준으로 생성된 socket이 만들어지고, 이때, server에서는 (portnumber2)를 기준으로 만들어 놓은 ServerSocket.accept()를 통해 socket을 만듭니다. #PUT 명령어일 때는, socket을 통해 server에 받아온 파일을 FileServerSave/(chat room name) 디렉토리 안에 받아와서 저장한다(다운로드). #GET 명령어 때는, socket을 통해 FileServerSave/(chat room name) 디렉토리 안의 (file_path) 파일을 client로 보내준다 (파일 전송).
 
 Client.java
@@ -77,7 +78,7 @@ Client가 속해있는 방에서 사용할 수 있는 명령어이다. Server_re
 intellij에서 여러 6개의 Client와 1개의 Server를 실행한 모습이다.
 
 
-구현된 file들과 그 디렉토리 ) 
+구현된 file들과 그 디렉토리 )  
 ![image](https://user-images.githubusercontent.com/88487885/210363634-59b3a24d-f7df-491b-8473-13f9d77d927b.png)  -> ![image](https://user-images.githubusercontent.com/88487885/210363657-fcae77f4-a287-47a8-8849-68b8bb3b16ce.png)
 
 다음과 같이 파일이 전송, 다운로드 되고, 디렉토리가 만들어진다.
