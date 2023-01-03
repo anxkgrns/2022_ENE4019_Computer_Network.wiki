@@ -4,12 +4,10 @@ UDP Chat Room – 디자인 및 구현
 
 Main.java
 ===
-첫 if 문
-java Peer (portNo)
+# java Peer (portNo)
 - 가장 먼저 입력되어야 하는 ‘java Peer (portNo)’ 형태의 입력을 받고, 형식이 맞지 않다면 프로그램을 종료한다.
 - 그 후 만약 올바르게 입력했다면, portnumber를 Peer 클래스에 생성하면서 저장한다
 
-두 번째 if 문의 의미
 # #JOIN, #EXIT, #CLOSE, Peer.send(message)
 - 명령어로 ‘#’을 치고 입력한다면, # 뒤에 입력된 종류에 따라 명령어들 중에 하나를 실행한다고 간주한다. 만약 아니라면, Peer.send(message)를 실행한다.
 
