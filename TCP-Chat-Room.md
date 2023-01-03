@@ -28,8 +28,9 @@ Client가 실행되면 (IP)와 (portnumber1)를 통해 socket을 생성하고 �
 -> 명령어들이 각 thread에서 어떻게 작용하는지는 아래에서 서술하겠습니다.
 
 # #JOIN, #CREATE, #STATUS, #EXIT
-- Chat_room_manager.java & Chat_room.java
+- Chat_room_manager.java & Chat_room.java  
 ![image](https://user-images.githubusercontent.com/88487885/210363546-a21010e4-c231-4fa5-adc9-17df8e277730.png)
+  
 -> How Chat_room_manage & Chat_room works
 Chat_room_manager가 List<Chat_room> room_lists를 가지고 있어, server에 어떤 chat room들이 생성되었는지 확인할 수 있다.
 Chat_room은 만들어진 Chat_room을 의미하고, 채팅방의 이름과 HashMap<String,Server_rec_thread> users를 가지고 있어, 각 채팅방의 이름과 각 채팅방에 누가(Client) 들어가 있고, 어떤 Server_rec_thread와 각 Client가 메시지, 명령어를 주고 받는지 알 수 있다.
